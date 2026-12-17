@@ -75,7 +75,7 @@ jobs:
 
   assert-happy-path:
     name: Assert — happy path
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     needs: selftest-happy-path
     steps:
       - name: Assert valid=true + error-class empty + replay-checked=true
@@ -108,7 +108,7 @@ jobs:
 
   assert-tampered-digest:
     name: Assert — tampered digest
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     needs: selftest-tampered-digest
     # The composite Action's scripts/verify_action.py exits 1 when valid=false
     # — this propagates up through the reusable workflow's `verify` job, marking
@@ -148,7 +148,7 @@ jobs:
 
   assert-expired:
     name: Assert — expired envelope
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     needs: selftest-expired
     # See assert-tampered-digest above — same rationale: composite exit-1 on
     # valid=false propagates to reusable workflow job FAIL; `if: !cancelled()`
@@ -205,7 +205,7 @@ jobs:
   # same code path either way, so the indirect coverage is acceptable.
   selftest-replay-second-setup:
     name: Reusable workflow — replay store (seed for second call)
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     needs: selftest-replay-first
     outputs:
       decision-id: ${{ needs.selftest-replay-first.outputs.decision-id }}
@@ -245,7 +245,7 @@ jobs:
   # routed through job.outputs → workflow_call.outputs.
   selftest-replay-second:
     name: Assert — replay store (second call)
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     needs: selftest-replay-second-setup
     steps:
       - name: Checkout
@@ -291,7 +291,7 @@ jobs:
   # yields a RED summary here, never a skipped/absent one.
   e3-all-asserts-green:
     name: E3 summary — all asserts green
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     needs: [assert-happy-path, assert-tampered-digest, assert-expired, selftest-replay-second]
     if: ${{ !cancelled() }}

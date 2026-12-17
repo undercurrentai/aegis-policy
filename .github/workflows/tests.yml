@@ -65,7 +65,7 @@ concurrency:
 jobs:
   pytest:
     name: Test suite (py${{ matrix.python-version }})
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Measured runtime is ~14s. The default is 360 minutes on a billed runner,
     # which is what an accidentally-unbounded subprocess would burn.
     timeout-minutes: 10
@@ -185,7 +185,7 @@ jobs:
     # exactly the mismatch that blocked PR #5 ("AEGIS Shadow Evaluation
     # (advisory)" vs the ruleset's entry); name it once, promote it unchanged.
     name: Verifier kit (py3.13)
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Cold path CMake-builds the native liboqs library at first `import oqs`
     # (minutes); the warm path restores it from cache and the pytest run
     # itself is ~3s. Generous ceiling, still far under the billed 360 default.

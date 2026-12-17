@@ -85,10 +85,10 @@ on:
         type: string
         default: ""
       runs-on:
-        description: "Runner label. Default matches portfolio convention (Blacksmith 4vCPU)."
+        description: "Runner label. Default is the GitHub-hosted Ubuntu 24.04 runner."
         required: false
         type: string
-        default: "blacksmith-4vcpu-ubuntu-2404"
+        default: "ubuntu-24.04"
       # ----------------------------------------------------------------
       # TEST-ONLY INPUTS — propagate via env: not with: per cosmic-flute
       # §35.5 + §35.11 dec C (matches E2 composite Action's sentinel-gate

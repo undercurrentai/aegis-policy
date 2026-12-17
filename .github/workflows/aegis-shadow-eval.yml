@@ -20,7 +20,7 @@ permissions:
 jobs:
   shadow-eval:
     name: AEGIS Shadow Evaluation
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # NB: was advisory-only at Sprint 5/E1 design; promoted to REQUIRED via
     # Sprint 5/E1.5 Phase 7 org-Ruleset `aegis-attestation-required-checks`
     # (id 16294975). Check context must match the ruleset's required_status_checks
