@@ -12,13 +12,16 @@ reusable `aegis-verify-attestation.yml` `runs-on` input default, its description
 ## What is NOT changed
 
 No test logic, no assertion strength, no job added or removed, no job or check name, no permission widened, no secret
-added, no trigger changed. Callers of the two reusable workflows (`aegis-enforce.yml`, `aegis-verify-attestation.yml`)
-keep the old label until they move their pin; a caller that sets the `runs-on` input sees no change. Comments that
-name Blacksmith as history stay (`ai-second-review.yml` lines 524 and 677, `CHANGELOG.md` 211, a test docstring).
+added, no trigger changed. External callers pin the reusable workflows by SHA and keep the old label until they move
+their pin. `aegis-enforce.yml` has no `runs-on` input, so its callers then run on `ubuntu-24.04`; a caller of
+`aegis-verify-attestation.yml` that sets its `runs-on` input sees no change. In-repo callers use `./` and move at once.
+Comments that name Blacksmith stay: as history (`ai-second-review.yml` 677, `CHANGELOG.md` 211, a test docstring),
+and `ai-second-review.yml` 524, now stale: it names Blacksmith as the GNU sed runner; the hosted image is GNU too.
 
 ## What is NOT proven
 
-- That every job passes on the hosted image: no CI result exists for this change (the head carries `[skip ci]`).
+- That every job passes on the hosted image: no CI result exists for this change (commit `75f5c7e`
+  carries `[skip ci]`; later commits were not pushed when this was written).
 - Job durations against their `timeout-minutes` on hosted runners, including the cold liboqs CMake builds
   (`tests.yml` verifier kit, 25 min; `e2-action-selftest.yml`, 30 min) and whether the old liboqs cache is visible.
 - Minutes cost on hosted runners, here and for private callers of the reusable workflows, who pay for their own runs.
