@@ -32,7 +32,7 @@ permissions:
 jobs:
   action-invocation-happy-path:
     name: Composite action — happy path
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Each invocation cold-builds liboqs inside the composite (network
     # clone + cmake) — bound it; the billed default is 360 minutes.
     timeout-minutes: 30
@@ -75,7 +75,7 @@ jobs:
 
   action-invocation-tampered-digest:
     name: Composite action — tampered digest
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Each invocation cold-builds liboqs inside the composite (network
     # clone + cmake) — bound it; the billed default is 360 minutes.
     timeout-minutes: 30
@@ -107,7 +107,7 @@ jobs:
 
   action-invocation-expired:
     name: Composite action — expired envelope
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Each invocation cold-builds liboqs inside the composite (network
     # clone + cmake) — bound it; the billed default is 360 minutes.
     timeout-minutes: 30
@@ -139,7 +139,7 @@ jobs:
 
   action-invocation-replay-detected:
     name: Composite action — replay detection
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Each invocation cold-builds liboqs inside the composite (network
     # clone + cmake) — bound it; the billed default is 360 minutes.
     timeout-minutes: 30

@@ -15,7 +15,7 @@ permissions:
 jobs:
   markdown:
     name: Markdown lint
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Required check (org ruleset 16294975) — bound the billed-runner ceiling.
     timeout-minutes: 5
     steps:
@@ -30,7 +30,7 @@ jobs:
 
   yaml:
     name: YAML lint + parse
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Required check (org ruleset 16294975) — bound the billed-runner ceiling.
     timeout-minutes: 5
     steps:

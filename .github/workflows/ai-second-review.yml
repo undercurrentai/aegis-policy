@@ -202,7 +202,7 @@ env:
 jobs:
   gpt-review:
     name: AI Second Review / gpt-5.4-pro
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # gpt-5.4-pro at effort=high on a real trust-spine diff can take 5-15
     # minutes. 30 minutes leaves headroom for polling overhead and the
     # openai>=2.11 install step.
@@ -565,7 +565,7 @@ jobs:
 
   codex-review:
     name: AI Second Review / Codex CLI
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Codex's shell-exploration phase on a trust-spine diff runs longer than
     # a pure-model review. 30 minutes gives us headroom on tough diffs.
     timeout-minutes: 30
@@ -873,7 +873,7 @@ jobs:
 
   claude-review:
     name: AI Second Review / Claude Opus 4.6
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Uses the official claude-code-action. Claude reads repository structure
     # for context. aegis-policy ships NO CLAUDE.md anywhere (verified HEAD
     # 19428d2) — now a LOAD-BEARING security invariant for the FIX C root
@@ -1345,7 +1345,7 @@ jobs:
   # §44.20.4 — no "pwn request" surface.
   aggregator-approve:
     name: AI Second Review / Aggregator (auto-approve gate)
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     needs: [gpt-review, codex-review, claude-review]
     # always() so the aggregator runs even if a reviewer job was cancelled

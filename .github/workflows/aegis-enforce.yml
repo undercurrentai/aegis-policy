@@ -155,7 +155,7 @@ permissions:
 jobs:
   aegis-gate:
     name: AEGIS Governance Gate
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     continue-on-error: ${{ inputs.shadow_mode }}
     steps:
       # === BEGIN cross-repo workflow_call self-checkout resolver ===

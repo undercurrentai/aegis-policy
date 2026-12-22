@@ -78,7 +78,7 @@ Both surfaces exist for a reason. Pick based on consumer ergonomics.
 | Concern | Composite Action (E2) | Reusable workflow (E3, this file) |
 |---|---|---|
 | Invocation level | Step (`uses:` inside `steps:`) | Job (`uses:` inside `jobs:`) |
-| Caller controls `runs-on` | YES (caller's job sets it freely, per-job) | YES via the `runs-on` input (default `blacksmith-4vcpu-ubuntu-2404`); fixed for the entire reusable-workflow invocation — cannot vary mid-job |
+| Caller controls `runs-on` | YES (caller's job sets it freely, per-job) | YES via the `runs-on` input (default `ubuntu-24.04`); fixed for the entire reusable-workflow invocation — cannot vary mid-job |
 | Caller orchestrates Python setup + checkout | YES (caller invokes `actions/setup-python` first) | NO (workflow handles it internally) |
 | Best when | You want to splice verify into an existing job between custom build/test/deploy steps | You want verify as a separate job with `needs:` chain — simpler consumer surface |
 | Industry precedent | SLSA `slsa-verifier/actions/installer` (the installer Action that vendors the slsa-verifier Go binary) | SLSA `generator_generic_slsa3.yml` (the canonical reusable workflow most consumers invoke) |
@@ -104,7 +104,7 @@ The reusable workflow's input set is the composite Action's 8 inputs + `runs-on`
 | `python-version` | no | `3.13` | Python version for `setup-python`. |
 | `aegis-sdk-version` | no | `1.4.0` | PyPI version pin for `aegis-governance[verify]`. Used when `aegis-sdk-git-ref` is empty. |
 | `aegis-sdk-git-ref` | no | `""` | Optional Git ref for `aegis-sdk` install — overrides the PyPI default (the standard path; task #59 shipped 2026-05-15). Needs repo read access: see Secrets. |
-| `runs-on` | no | `blacksmith-4vcpu-ubuntu-2404` | Runner label. Override for GitHub-hosted or self-hosted pools. |
+| `runs-on` | no | `ubuntu-24.04` | Runner label. Override for larger, third-party or self-hosted pools. |
 
 ### Test-only inputs (3) — NEVER set in production
 
